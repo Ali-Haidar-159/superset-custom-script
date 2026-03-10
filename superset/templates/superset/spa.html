@@ -126,6 +126,92 @@
         {{ js_bundle(assets_prefix, entry) }}
       {% endif %}
       {% include "tail_js_custom_extra.html" %}
+
+      <!-- custom script  -->
+
+      <script nonce="{{ macros.get_nonce() }}">
+        (function () {
+          function showDashboardWelcome() {
+            if (document.getElementById('custom-dashboard-modal')) {
+              return;
+            }
+
+            var overlay = document.createElement('div');
+            overlay.id = 'custom-dashboard-modal';
+            overlay.style.cssText =
+              'position:fixed;inset:0;background:rgba(0,0,0,0.45);' +
+              'display:flex;align-items:center;justify-content:center;' +
+              'z-index:2147483647;';
+
+            var modal = document.createElement('div');
+            modal.style.cssText =
+              'background:#fff;color:#222;min-width:280px;max-width:520px;' +
+              'padding:16px 18px;border-radius:8px;' +
+              'box-shadow:0 10px 30px rgba(0,0,0,0.25);' +
+              'font:14px/1.4 sans-serif;';
+
+            var title = document.createElement('div');
+            title.textContent = 'Dashboard Notice';
+            title.style.cssText = 'font-weight:600;margin-bottom:8px;';
+
+            var body = document.createElement('div');
+            body.textContent = 'Welcome to this dashboard.';
+            body.style.cssText = 'margin-bottom:12px;';
+
+            var close = document.createElement('button');
+            close.type = 'button';
+            close.textContent = 'Close';
+            close.style.cssText =
+              'border:0;background:#2563eb;color:#fff;padding:6px 12px;' +
+              'border-radius:6px;cursor:pointer;';
+            close.addEventListener('click', function () {
+              overlay.remove();
+            });
+
+            modal.appendChild(title);
+            modal.appendChild(body);
+            modal.appendChild(close);
+            overlay.appendChild(modal);
+            document.body.appendChild(overlay);
+          }
+
+          var path = window.location.pathname || '';
+          var isWelcome =
+            path === '/' ||
+            path === '/superset/' ||
+            path === '/superset/welcome/' ||
+            path === '/superset/welcome';
+          if (isWelcome) {
+            alert('Welcome to Superset');
+          }
+
+          var isDashboard =
+            path.indexOf('/superset/dashboard/') === 0 ||
+            path.indexOf('/dashboard/') === 0;
+          if (isDashboard) {
+            showDashboardWelcome();
+          }
+
+          document.addEventListener('click', function (event) {
+            var target = event.target;
+            if (!target) {
+              return;
+            }
+            var link = target.closest ? target.closest('a') : null;
+            if (!link) {
+              return;
+            }
+            var href = link.getAttribute('href') || '';
+            if (
+              href.indexOf('/superset/dashboard/') === 0 ||
+              href.indexOf('/dashboard/') === 0
+            ) {
+              showDashboardWelcome();
+            }
+          });
+        })();
+      </script>
+
     {% endblock %}
 
     <script nonce="{{ macros.get_nonce() }}">

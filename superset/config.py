@@ -1181,7 +1181,7 @@ HTML_SANITIZATION_SCHEMA_EXTENSIONS: dict[str, Any] = {}
 # and this feature can be enabled by configuration only (by default Superset
 # doesn't allow cross-domain request). This feature is deprecated, annd will be removed
 # in the next major version of Superset, as enabling HTTP2 will serve the same goals.
-SUPERSET_WEBSERVER_DOMAINS = None  # deprecated
+SUPERSET_WEBSERVER_DOMAINS = ['localhost:8088']  # deprecated
 
 # Allowed format types for upload on Database view
 EXCEL_EXTENSIONS = {"xlsx", "xls"}

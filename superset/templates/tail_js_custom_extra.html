@@ -23,3 +23,12 @@
     good place to include your custom frontend code, such as
     scripts to initialize google analytics, intercom, segment, etc.
   #}
+
+  <!-- custom script -->
+
+{% import "superset/macros.html" as macros %}
+
+<script nonce="{{ macros.get_nonce() }}">
+  console.log("Custom script loaded");
+  document.documentElement.setAttribute("data-custom-script", "true");
+</script>
